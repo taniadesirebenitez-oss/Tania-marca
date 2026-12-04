@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tania Marca — Servicios Audiovisuales y Contenido</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bordo: #5a1226;
+      --bordo-oscuro: #3d0918;
+      --beige: #f7f2ec;
+      --beige-card: #fffdf9;
+      --dorado: #c59b43;
+      --dorado-claro: #e5c682;
+      --texto: #2b1a1f;
+      --texto-suave: #634d53;
+      --borde: #e5d8c8;
+      --whatsapp: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--beige);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(247, 242, 236, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--borde);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-nav {
+      font-weight: 700;
+      color: var(--bordo);
+      font-size: 1rem;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--texto-suave);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--bordo);
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(160deg, var(--bordo) 0%, var(--bordo-oscuro) 100%);
+      color: var(--beige);
+      border-radius: 24px;
+      padding: 32px 22px;
+      text-align: center;
+      border: 1px solid rgba(197, 155, 67, 0.45);
+      box-shadow: 0 14px 30px rgba(61, 9, 24, 0.14);
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .hero .handle {
+      font-size: 0.9rem;
+      color: var(--dorado-claro);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .hero .bio {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: #f9f3eb;
+      max-width: 540px;
+      margin: 0 auto 18px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .badge {
+      background-color: rgba(255, 253, 249, 0.12);
+      border: 1px solid rgba(229, 198, 130, 0.45);
+      color: var(--dorado-claro);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background-color: var(--beige-card);
+      border: 1px solid var(--borde);
+      border-radius: 20px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(43, 26, 31, 0.05);
+    }
+
+    .card.premium {
+      border: 2px solid var(--dorado);
+      position: relative;
+    }
+
+    .tag-destacado {
+      display: inline-block;
+      background-color: var(--bordo);
+      color: var(--dorado-claro);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--bordo);
+      margin-bottom: 6px;
+    }
+
+    .card .subtitulo {
+      font-size: 0.9rem;
+      color: var(--texto-suave);
+      margin-bottom: 18px;
+    }
+
+    .bloque-titulo {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--bordo);
+      margin: 14px 0 10px;
+    }
+
+    .precios-lista {
+      list-style: none;
+      border-top: 1px solid var(--borde);
+      margin-bottom: 18px;
+    }
+
+    .precios-lista li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 4px;
+      border-bottom: 1px solid var(--borde);
+      font-size: 0.94rem;
+    }
+
+    .precios-lista li strong {
+      color: var(--bordo);
+      font-weight: 700;
+    }
+
+    .incluye-lista {
+      list-style: none;
+      margin-bottom: 22px;
+    }
+
+    .incluye-lista li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: var(--texto);
+    }
+
+    .incluye-lista li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      top: 0;
+      color: var(--dorado);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .btn-wsp {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: var(--bordo);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--dorado);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-wsp:hover {
+      background-color: var(--bordo-oscuro);
+      transform: translateY(-1px);
+    }
+
+    .extra-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .extra-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 6px;
+    }
+
+    .extra-item h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--bordo);
+      margin-bottom: 6px;
+    }
+
+    .extra-item p {
+      font-size: 0.89rem;
+      color: var(--texto-suave);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--texto-suave);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 26px 16px;
+      }
+      .card {
+        padding: 20px 16px;
+      }
+      .precios-lista li {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#" class="brand-nav">Tania Marca</a>
+    <div class="nav-links">
+      <a href="#edicion">Edición</a>
+      <a href="#premium">Premium</a>
+      <a href="#extras">Extras</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <h1>Tania Benítez</h1>
+      <div class="handle">Tania Marca · Contenido y Redes Sociales</div>
+      <p class="bio">
+        ¡Hola! Soy Tania, estudiante de Marketing e Ingeniería Comercial, Community Manager certificada y con +6 años en este mundo ayudando a marcas a comunicar con estrategia y estilo.
+      </p>
+      <div class="badges">
+        <span class="badge">Marketing e Ingeniería Comercial</span>
+        <span class="badge">Community Manager Certificada</span>
+        <span class="badge">+6 años de experiencia</span>
+      </div>
+    </header>
+
+    <section id="edicion" class="card">
+      <h2>Plan de edición</h2>
+      <p class="subtitulo">Vos me enviás tus clips listos y yo me encargo de transformarlos en piezas dinámicas.</p>
+
+      <div class="bloque-titulo">Valores</div>
+      <ul class="precios-lista">
+        <li><span>1 video</span> <strong>Gs. 100.000</strong></li>
+        <li><span>5 videos</span> <strong>Gs. 400.000</strong></li>
+        <li><span>10 videos</span> <strong>Gs. 850.000</strong></li>
+        <li><span>20 videos</span> <strong>Gs. 1.500.000</strong></li>
+      </ul>
+
+      <div class="bloque-titulo">Incluye</div>
+      <ul class="incluye-lista">
+        <li>Edición profesional de video.</li>
+        <li>Subtítulos dinámicos.</li>
+        <li>Música y efectos de sonido.</li>
+        <li>Adaptación al formato de redes sociales.</li>
+        <li>Hasta 2 revisiones.</li>
+        <li>Entrega en alta calidad.</li>
+      </ul>
+
+      <a class="btn-wsp" target="_blank" rel="noopener noreferrer" href="https://wa.me/595986921552?text=Hola%20Tania%2C%20quiero%20solicitar%20el%20Plan%20de%20Edici%C3%B3n.">
+        Solicitar este plan
+      </a>
+    </section>
+
+    <section id="premium" class="card premium">
+      <span class="tag-destacado">★ Más completo</span>
+      <h2>Plan Premium</h2>
+      <p class="subtitulo">
+        Grabación + Guiones + Edición + Publicación. Yo voy hasta el lugar con todo el equipo, grabo el contenido, puedo hacer uso de mi imagen si lo deseás y también publico el video en tus redes.
+      </p>
+
+      <div class="bloque-titulo">Valores</div>
+      <ul class="precios-lista">
+        <li><span>1 video</span> <strong>Gs. 180.000</strong></li>
+        <li><span>3 videos</span> <strong>Gs. 400.000</strong></li>
+        <li><span>5 videos</span> <strong>Gs. 850.000</strong></li>
+        <li><span>10 videos</span> <strong>Gs. 1.500.000</strong></li>
+        <li><span>20 videos</span> <strong>Gs. 2.800.000</strong></li>
+      </ul>
+
+      <div class="bloque-titulo">Incluye</div>
+      <ul class="incluye-lista">
+        <li>Creación de ideas de contenido y guiones completos + guía de grabación.</li>
+        <li>Grabación presencial llevando todo el equipo necesario (ubicación, fecha y horario coordinados previamente).</li>
+        <li>Posibilidad de hacer uso de mi imagen frente a cámara si la marca lo desea.</li>
+        <li>Edición profesional y adaptación al formato de redes sociales.</li>
+        <li>Publicación del video en tus redes sociales.</li>
+      </ul>
+
+      <a class="btn-wsp" target="_blank" rel="noopener noreferrer" href="https://wa.me/595986921552?text=Hola%20Tania%2C%20quiero%20solicitar%20el%20Plan%20Premium.">
+        Solicitar este plan
+      </a>
+    </section>
+
+    <section id="extras" class="card">
+      <h2>Servicios adicionales</h2>
+
+      <div class="extra-item">
+        <h3>Flyers personalizados</h3>
+        <p>
+          Diseños creados con herramientas de IA y adaptados a la identidad visual de tu marca. No son plantillas genéricas: cada pieza se desarrolla buscando mantener la estética visual de tu negocio.
+        </p>
+      </div>
+
+      <div class="extra-item">
+        <h3>Grabación de contenido</h3>
+        <p>
+          Servicio de grabación hasta 2 videos/semana, sujeto a disponibilidad. La ubicación, fecha y horario se coordinan previamente e incluye irme hasta el lugar, grabar, preparar los contenidos y llevar todo lo necesario para grabar.
+        </p>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <a class="btn-wsp" target="_blank" rel="noopener noreferrer" href="https://wa.me/595986921552?text=Hola%20Tania%2C%20quiero%20consultar%20por%20los%20servicios%20adicionales.">
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Tania Marca · WhatsApp 0986 921552
+    </footer>
+  </main>
+</body>
+</html>
